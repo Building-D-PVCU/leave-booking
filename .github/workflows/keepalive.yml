@@ -1,5 +1,5 @@
 # Pings Supabase every 3 days so the free project does not pause.
-# Add repo secrets: SUPABASE_URL, SUPABASE_ANON_KEY
+# Repo secrets needed: SUPABASE_URL (like https://abcd.supabase.co) and SUPABASE_ANON_KEY
 name: keepalive
 on:
   schedule: [{cron: "0 3 */3 * *"}]
@@ -7,8 +7,15 @@ on:
 jobs:
   ping:
     runs-on: ubuntu-latest
+    env:
+      URL: ${{ secrets.SUPABASE_URL }}
+      KEY: ${{ secrets.SUPABASE_ANON_KEY }}
     steps:
       - run: |
-          curl -sf -X POST "${{ secrets.SUPABASE_URL }}/rest/v1/rpc/dashboard" \
-            -H "apikey: ${{ secrets.SUPABASE_ANON_KEY }}" -H "Content-Type: application/json" \
-            -d '{"p_from":"2026-12-07","p_to":"2026-12-07"}'
+          URL="$(echo "$URL" | tr -d ' \r\n')"; URL="${URL%/}"; KEY="$(echo "$KEY" | tr -d ' \r\n')"
+          [ -n "$URL" ] && [ -n "$KEY" ] || { echo "Secret is empty or missing"; exit 1; }
+          code=$(curl -s -o /tmp/out -w "%{http_code}" -X POST "$URL/rest/v1/rpc/dashboard" \
+            -H "apikey: $KEY" -H "Authorization: Bearer $KEY" -H "Content-Type: application/json" \
+            -d '{"p_from":"2026-12-07","p_to":"2026-12-07"}')
+          echo "HTTP status: $code"; head -c 300 /tmp/out; echo
+          [ "$code" = "200" ]
