@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Building D Booking Leave</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--page:#e8eeea;--bg:#f8faf9;--ink:#24312b;--mut:#5b6862;--soft:#edf2ef;--line:#cdd8d2;--brand:#0f6b4f;--acc:#0f6b4f;--head:#0f6b4f;--mint:#7bbfa8;--ok:#2f7d4f;--part:#b7791f;--full:#b3372c;--off:#a8b2ad;--sh:0 2px 8px rgba(30,50,40,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);font:15px/1.45 "Airbnb Cereal VF",Circular,Figtree,system-ui,sans-serif}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px 24px;border-bottom:3px solid var(--mint);position:sticky;top:0;background:var(--bg);z-index:10}
+.brand{display:flex;align-items:center;gap:12px}.mark{width:46px;height:46px;border-radius:14px;background:var(--brand);display:grid;place-items:center;box-shadow:0 0 0 4px var(--mint)}
+h1{margin:0;font-size:24px;line-height:1.1;font-weight:800;color:var(--ink);letter-spacing:-.4px}h1 span{font-weight:500;color:var(--brand)}.tag{margin:3px 0 0;font-size:12px;color:var(--mut);letter-spacing:.2px}h2{margin:0 0 12px;font-size:18px;font-weight:600}h3{margin:18px 0 8px;font-size:15px}
+nav{display:flex;gap:4px;align-items:center}nav button{border:0;background:none;padding:10px 16px;border-radius:999px;font:inherit;font-weight:600;color:var(--mut);cursor:pointer}
+nav button:hover{background:var(--soft)}nav button.on{color:var(--ink);background:var(--soft);box-shadow:inset 0 0 0 1px var(--line)}
+nav button.lo{color:var(--brand);box-shadow:inset 0 0 0 1.5px var(--brand);margin-left:8px}
+main{max-width:1680px;margin:0 auto;padding:20px 24px 40px}.sub{color:var(--mut);margin:0 0 16px;font-size:13px}
+.card{border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--sh);background:var(--bg)}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-bottom:14px}label{display:grid;gap:4px;font-size:12px;font-weight:600;color:var(--mut)}
+input,select{font:inherit;color:var(--ink);padding:11px 12px;border:1px solid #b0b0b0;border-radius:8px;background:var(--bg);min-width:0}
+input:focus,select:focus{outline:2px solid var(--ink);outline-offset:0;border-color:var(--ink)}
+.go{font:inherit;font-weight:600;padding:12px 20px;border:0;border-radius:8px;background:var(--acc);color:#fff;cursor:pointer}.go:hover{filter:brightness(.93)}.go:disabled{color:#fff;background:var(--off);cursor:default}
+.sm{font:inherit;font-size:13px;font-weight:600;padding:6px 12px;margin-right:6px;border:1px solid var(--ink);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer}.sm:hover{background:var(--soft)}
+.wrap{overflow:auto;max-height:80vh;border:1px solid var(--line);border-radius:16px}
+table{border-collapse:separate;border-spacing:0;width:100%}th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);font-size:13px;vertical-align:top}
+#grid th,#grid td{border-right:1px solid var(--line);min-width:150px;font-size:14px;padding:6px 8px}#grid th{position:sticky;top:0;background:var(--head);color:#fff;z-index:2;font-weight:600;font-size:14px}
+#grid th:first-child,#grid td:first-child{position:sticky;left:0;z-index:3;background:var(--bg);font-weight:600;min-width:130px;font-size:14px}#grid th:first-child{background:var(--head)}
+.c{margin:0 0 6px}.c b{display:flex;align-items:center;gap:6px;font-weight:600;font-size:14px}.c b:before{content:"";width:9px;height:9px;border-radius:50%;background:var(--ok)}
+.c.part b:before{background:var(--part)}.c.full b:before{background:var(--full)}.c i{display:block;font-style:normal;color:var(--mut);padding-left:14px;font-size:13px;line-height:1.3}.c.full i{color:var(--full)}.tag{font-size:10px;color:var(--mut);font-weight:400}
+.apply{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:24px;align-items:start;margin-top:20px}@media(max-width:860px){.apply{grid-template-columns:1fr}}
+.who{display:flex;gap:14px;align-items:center;margin-top:16px}.av{width:48px;height:48px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:700;font-size:20px}
+.calh{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;font-size:16px}.ic{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:18px;cursor:pointer}.ic:disabled{opacity:.3;cursor:default}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;max-width:420px}.w{text-align:center;font-size:12px;color:var(--mut);padding:4px 0}
+.day{aspect-ratio:1;border:0;border-radius:50%;background:none;font:inherit;font-weight:600;color:var(--ink)}
+.day.avail{cursor:pointer;box-shadow:inset 0 0 0 1px var(--line)}.day.avail:hover{box-shadow:inset 0 0 0 2px var(--ink)}
+.day.sel{background:var(--acc);color:#fff;cursor:pointer}.day.full{color:var(--off);text-decoration:line-through;background:var(--soft)}
+.day.mine{background:#dde7ee;color:#35566b;box-shadow:inset 0 0 0 1.5px #35566b}.day.off{color:var(--off);font-weight:400;opacity:.5}
+.leg{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--mut);margin:12px 0}.leg span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;background:var(--line)}
+.leg .a:before{background:var(--bg);box-shadow:inset 0 0 0 1px var(--ink)}.leg .s:before{background:var(--acc)}.leg .m:before{background:#35566b}.leg .f:before{background:var(--off)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;min-height:34px;margin:8px 0 14px}.chip{background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:5px 6px 5px 12px;font-weight:600;font-size:13px}
+.chip button{border:0;background:none;color:var(--mut);cursor:pointer;font-size:16px}
+.msg{padding:10px 14px;border-radius:12px;background:var(--soft);margin:6px 0}.msg.ok{border-left:4px solid var(--ok)}.msg.bad{border-left:4px solid var(--full)}
+details{color:var(--mut);font-size:13px;margin:10px 0}.row{display:flex;gap:12px;flex-wrap:wrap}.row>*{flex:1;min-width:140px}small,.mut{color:var(--mut)}
+.ck{display:flex;gap:10px;align-items:center;color:var(--ink);font-size:14px;margin:12px 0}.ck input{width:18px;height:18px;accent-color:var(--acc)}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="mark"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M9 15.5l2 2 4-4"/></svg></div>
+<div><h1>Building D <span>Booking Leave</span></h1><p class="tag">Apply leave, stay balanced</p></div></div>
+<nav><button id="t1" class="on" onclick="tab(1)">Dashboard</button><button id="t2" onclick="tab(2)">Mohon cuti</button><button id="t3" onclick="tab(3)">Admin</button><button id="lo" class="lo" onclick="adminOut()" hidden>Log keluar admin</button></nav></header>
+<main>
+<section id="p1">
+  <p class="sub" id="upd">Kuota cuti mengikut kawasan dan krew.</p>
+  <div class="bar"><label>Dari<input type="date" id="from" onchange="loadGrid()"></label><label>Hingga<input type="date" id="to" onchange="loadGrid()"></label>
+    <label>Kawasan<select id="area" onchange="loadGrid()"><option value="">Semua</option></select></label></div>
+  <div class="wrap"><table id="grid"></table></div>
+  <p class="sub">Hijau = ada kuota, kuning = separa, merah = penuh. Krew yang cuti rehat/off tidak dipaparkan. Pekerja shift N dikira dalam kuota krew yang bekerja pagi pada hari itu (ditanda N).</p>
+</section>
+<section id="p2" hidden>
+  <div class="card" style="max-width:520px"><h2>Mohon cuti</h2><div class="bar" style="margin:0"><label style="flex:1">No pekerja<input id="emp" type="number" inputmode="numeric" onkeydown="if(event.key==='Enter')login()"></label><button class="go" onclick="login()">Semak</button></div><div id="who"></div></div>
+  <div id="book" class="apply" hidden>
+    <div class="card">
+      <h2>Pilih tarikh cuti</h2>
+      <div id="cal"></div>
+      <div class="leg"><span class="a">Ada kuota</span><span class="s">Dipilih</span><span class="m">Sudah ditempah</span><span class="f">Penuh</span></div>
+      <h3>Dipilih <small id="dcount"></small></h3><div class="chips" id="chips"></div>
+      <details><summary>Garis panduan cuti tahunan (AL) dan kecemasan (EL)</summary>
+        <p>Mohon AL sekurang-kurangnya 2 minggu sebelum tarikh cuti, dan melalui Boss i Net sekurang-kurangnya 3 hari bekerja sebelum itu. AL pada hari rehat/off dikategorikan sebagai EL dan perlu kelulusan penyelia dengan bukti kejadian. Aktiviti terancang (temu janji, percutian, urusan keluarga, persekolahan anak, perjalanan) mesti dibuat sebagai AL.</p></details>
+      <label class="ck"><input type="checkbox" id="agree"> Setuju dan faham</label>
+      <button class="go" id="sub" onclick="submitLeave()">Hantar permohonan</button>
+      <div id="out"></div>
+    </div>
+    <aside class="card"><h2>Tempahan sedia ada</h2><table id="mytab"></table><p class="sub" style="margin-top:12px">Untuk menukar atau membatalkan tempahan, hubungi penyelia.</p></aside>
+  </div>
+</section>
+<section id="p3" hidden>
+  <div id="alogin" class="card" style="max-width:420px"><h2>Admin</h2><label>Kata laluan<input id="apw" type="password" autocomplete="off" onkeydown="if(event.key==='Enter')adminIn()"></label><br><button class="go" onclick="adminIn()">Masuk</button><div id="aerr"></div></div>
+  <div id="apanel" hidden>
+    <div class="bar"><button class="sm" onclick="asub(1)">Tempahan</button><button class="sm" onclick="asub(2)">Pekerja</button></div>
+    <div id="a1">
+      <div class="bar"><label>Dari<input type="date" id="lf"></label><label>Hingga<input type="date" id="lt"></label><label>Cari nama / no<input id="lq"></label><button class="go" onclick="listL()">Cari</button></div>
+      <div class="wrap"><table id="ltab"></table></div>
+      <h3>Tambah tempahan (abaikan kuota)</h3>
+      <div class="bar"><label>No pekerja<input id="ae" type="number"></label><label>Tarikh<input type="date" id="ad"></label><label style="flex:1">Catatan<input id="ar" placeholder="cth: kelulusan penyelia, EL"></label><button class="go" onclick="adminBook()">Tambah</button></div>
+    </div>
+    <div id="a2" hidden>
+      <div class="bar"><label>Cari nama / no<input id="eq"></label><button class="go" onclick="listE()">Cari</button></div>
+      <div class="wrap"><table id="etab"></table></div>
+      <h3>Daftar pekerja baru / ubah</h3>
+      <div class="row"><label>No pekerja<input id="fe" type="number"></label><label>Nama<input id="fn"></label>
+        <label>Krew<select id="fc"><option>A</option><option>B</option><option>C</option><option>N</option></select></label>
+        <label>Kawasan<select id="fa"></select></label><label>Aktif<select id="fx"><option value="true">Ya</option><option value="false">Tidak</option></select></label></div>
+      <p class="sub">Jika kawasan/krew ditukar, tempahan akan datang pekerja itu turut dipindahkan (kuota tidak disemak semula).</p>
+      <button class="go" onclick="saveE()">Simpan</button>
+    </div>
+    <div id="aout"></div>
+  </div>
+</section>
+</main>
+<script>
+const SUPABASE_URL = "https://uotgpncsizdeclfuncxq.supabase.co";   // <-- change
+const ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVvdGdwbmNzaXpkZWNsZnVuY3hxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2MjIzNjEsImV4cCI6MjExMjE5ODM2MX0.z2fOoAvvWGQ1aWxpgvnfnAUqohOkoV3V82WQv03TtOc";                    // <-- change (anon/public key only)
+const rpc = async (fn, body) => {
+  const r = await fetch(`${SUPABASE_URL}/rest/v1/rpc/${fn}`, {method:"POST",
+    headers:{apikey:ANON_KEY,Authorization:`Bearer ${ANON_KEY}`,"Content-Type":"application/json"}, body:JSON.stringify(body)});
+  if (!r.ok) { let m = ""; try { const j = await r.json(); m = j.message || j.hint || ""; } catch(_) {} throw new Error(`Ralat ${r.status}: ${m}`); }
+  return r.json();
+};
+let AREAS = [], PW = "", EMPS = [], me = null, sel = new Set(), cur = "", idle = null, aIdle = null, finishing = false;
+const IDLE_MS = 2*60*1000, DONE_MS = 30*1000;   // apply session: clear after 2 min idle, or 30 s after a successful booking
+const MAXD = 10, $ = id => document.getElementById(id);
+const iso = d => d.toLocaleDateString("sv-SE");
+const fmt = s => { const [y,m,d] = s.split("-"); return `${+d}/${+m}/${y}`; };
+const esc = s => String(s ?? "").replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const DOW = ["Ahd","Isn","Sel","Rab","Kha","Jum","Sab"], MON = ["Januari","Februari","Mac","April","Mei","Jun","Julai","Ogos","September","Oktober","November","Disember"];
+function tab(n){ if (n !== 3 && PW) adminOut(); if (n !== 2 && me) clearApply(); [1,2,3].forEach(i => { $("p"+i).hidden = i!==n; $("t"+i).className = i===n?"on":""; }); }
+
+async function loadGrid(){
+  const g = $("grid"); g.innerHTML = "<tr><td>Memuatkan...</td></tr>"; let D;
+  try { D = await rpc("dashboard", {p_from:$("from").value, p_to:$("to").value}); }
+  catch(e){ g.innerHTML = `<tr><td>Tidak dapat memuatkan data. ${esc(e.message)}</td></tr>`; return; }
+  if (!$("area").options[1]) { AREAS = D.areas; D.areas.forEach(a => { $("area").add(new Option(a,a)); $("fa").add(new Option(a,a)); }); }
+  const days = D.shifts.map(s => s.day), selA = $("area").value, areas = D.areas.filter(a => !selA || a === selA);
+  const cap = {}; D.quota.forEach(q => cap[q.area+q.crew] = q.slots);
+  const bk = {}; D.bookings.forEach(b => { const k = [b.d,b.area,b.qc].join("|"); (bk[k] = bk[k] || []).push(b); });
+  const deAll = {}; D.bookings.filter(b => b.area==="DATA ENTRY/CLERK").forEach(b => (deAll[b.d] = deAll[b.d] || []).push(b));
+  const sh = {}; D.shifts.forEach(s => sh[s.day] = s);
+  const cell = (label, l, total, code) => { const used = l.length, cls = used>=total ? "full" : used>0 ? "part" : "";
+    return `<div class="c ${cls}"><b>${label} ${used}/${total} <span class="tag">${code}</span></b><i>${used ? l.map(b => b.emp + (b.n?" (N)":"")).join(", ") : "Available"}</i></div>`; };
+  let h = "<tr><th>Area</th>" + days.map(d => `<th>${DOW[new Date(d+"T00:00").getDay()]} ${fmt(d)}</th>`).join("") + "</tr>";
+  for (const a of areas) {
+    h += `<tr><td>${esc(a)}</td>`;
+    for (const d of days) {
+      if (a === "DATA ENTRY/CLERK") { const l = deAll[d] || [], full = l.length >= D.de_quota;
+        h += `<td><div class="c ${full?"full":l.length?"part":""}"><b>DE ${l.length}/${D.de_quota}</b><i>${full ? "Shared quota full: " : ""}${l.length ? l.map(b => b.emp+" ("+b.crew+")").join(", ") : "Available"}</i></div></td>`;
+      } else h += "<td>" + ["A","B","C"].map(c => { const code = sh[d][c.toLowerCase()];
+          return (code==="O"||code==="R") ? "" : cell(c, bk[[d,a,c].join("|")] || [], cap[a+c]||0, code); }).join("") + "</td>";
+    }
+    h += "</tr>";
+  }
+  g.innerHTML = h; $("upd").textContent = "Dikemas kini: " + new Date().toLocaleString("en-GB");
+}
+
+// ---------- Apply ----------
+async function login(){
+  $("out").innerHTML = ""; $("book").hidden = true; sel.clear();
+  try { me = await rpc("login", {p_emp:+$("emp").value}); } catch(e){ $("who").innerHTML = `<div class="msg bad">${esc(e.message)}</div>`; return; }
+  if (me.error) { $("who").innerHTML = `<div class="msg bad">${esc(me.error)}</div>`; return; }
+  $("who").innerHTML = `<div class="who"><div class="av">${esc(me.name[0])}</div><div style="flex:1"><b>${esc(me.name)}</b><br><span class="mut">Krew ${me.crew} &middot; ${esc(me.area)}</span></div><button class="sm" onclick="clearApply()">Kosongkan</button></div><p class="sub" style="margin:10px 0 0">Skrin akan dikosongkan automatik selepas 2 minit tidak aktif.</p>`;
+  const k = me.days.filter(x => !x.mine && !x.full)[0] || me.days[0]; cur = k ? k.d.slice(0,7) : "";
+  $("book").hidden = false; finishing = false; renderCal(); applyTouch();
+}
+function mon(n){ let [y,m] = cur.split("-").map(Number); m += n; if (m<1){m=12;y--} if (m>12){m=1;y++} cur = `${y}-${String(m).padStart(2,"0")}`; renderCal(); }
+function pick(k){ if (sel.has(k)) sel.delete(k); else if (sel.size < MAXD) sel.add(k); else return; renderCal(); }
+function renderCal(){
+  const mine = me.bookings;
+  $("mytab").innerHTML = mine.length ? "<tr><th>Tarikh</th><th>Hari</th></tr>" + mine.map(d => `<tr><td>${fmt(d)}</td><td>${DOW[new Date(d+"T00:00").getDay()]}</td></tr>`).join("") : "<tr><td class='mut'>Belum ada tempahan.</td></tr>";
+  if (!me.days.length) { $("cal").innerHTML = '<div class="msg">Tiada tarikh tersedia buat masa ini.</div>'; return; }
+  const days = {}; me.days.forEach(x => days[x.d] = x);
+  const [y,m] = cur.split("-").map(Number), lead = (new Date(y,m-1,1).getDay()+6)%7, n = new Date(y,m,0).getDate();
+  const min = me.days[0].d.slice(0,7), max = me.days[me.days.length-1].d.slice(0,7);
+  let h = `<div class="calh"><button class="ic" onclick="mon(-1)" ${cur<=min?"disabled":""}>&lsaquo;</button><b>${MON[m-1]} ${y}</b><button class="ic" onclick="mon(1)" ${cur>=max?"disabled":""}>&rsaquo;</button></div><div class="cal">`;
+  ["Isn","Sel","Rab","Kha","Jum","Sab","Ahd"].forEach(w => h += `<span class="w">${w}</span>`);
+  for (let i=0;i<lead;i++) h += "<span></span>";
+  for (let d=1; d<=n; d++) { const k = `${y}-${String(m).padStart(2,"0")}-${String(d).padStart(2,"0")}`, x = days[k];
+    let cls = "off", att = "disabled";
+    if (x) { if (x.mine) cls = "mine"; else if (x.full) cls = "full"; else { cls = sel.has(k) ? "sel" : "avail"; att = `onclick="pick('${k}')"`; } }
+    h += `<button class="day ${cls}" ${att}>${d}</button>`; }
+  $("cal").innerHTML = h + "</div>";
+  $("chips").innerHTML = [...sel].sort().map(k => `<span class="chip">${DOW[new Date(k+"T00:00").getDay()]} ${fmt(k)} <button onclick="pick('${k}')" aria-label="Buang">&times;</button></span>`).join("") || '<span class="mut">Klik tarikh pada kalendar.</span>';
+  $("dcount").textContent = `${sel.size}/${MAXD}`;
+}
+const MSG = {ok:["ok","Berjaya"], full:["bad","Kuota penuh"], duplicate:["bad","Sudah ditempah"], off_day:["bad","Hari rehat/off: hubungi penyelia (EL)"],
+  too_soon:["bad","Terlalu hampir dengan tarikh cuti (tempoh notis)"], no_schedule:["bad","Jadual shift belum tersedia"]};
+async function submitLeave(){
+  const dates = [...sel].sort();
+  if (!dates.length) { $("out").innerHTML = '<div class="msg bad">Pilih sekurang-kurangnya satu tarikh.</div>'; return; }
+  if (!$("agree").checked) { $("out").innerHTML = '<div class="msg bad">Sila tanda Setuju dan faham.</div>'; return; }
+  $("sub").disabled = true;
+  try {
+    const r = await rpc("book_leave", {p_emp:+$("emp").value, p_dates:dates});
+    $("out").innerHTML = r.error ? `<div class="msg bad">${esc(r.error)}</div>` :
+      r.results.map(x => { const m = MSG[x.status] || ["bad", x.status]; return `<div class="msg ${m[0]}"><b>${fmt(x.date)}</b>: ${m[1]}</div>`; }).join("");
+    if (!r.error) { me = await rpc("login", {p_emp:+$("emp").value}); sel.clear(); renderCal();
+      if (r.results.some(x => x.status === "ok")) { finishing = true; clearTimeout(aIdle); aIdle = setTimeout(() => clearApply("Permohonan selesai. Skrin telah dikosongkan."), DONE_MS); } }
+  } catch(e){ $("out").innerHTML = `<div class="msg bad">${esc(e.message)}</div>`; }
+  $("sub").disabled = false;
+}
+
+function clearApply(msg){
+  clearTimeout(aIdle); finishing = false; me = null; sel.clear();
+  $("emp").value = ""; $("agree").checked = false; $("out").innerHTML = ""; $("book").hidden = true;
+  $("who").innerHTML = msg ? `<div class="msg">${esc(msg)}</div>` : "";
+}
+function applyTouch(){ if (!me || finishing) return; clearTimeout(aIdle); aIdle = setTimeout(() => clearApply("Skrin dikosongkan kerana tidak aktif. Masukkan no pekerja semula."), IDLE_MS); }
+["click","keydown","touchstart"].forEach(e => addEventListener(e, applyTouch));
+
+// ---------- Admin ----------
+const A = (fn, o) => rpc(fn, {pw:PW, ...o});
+const say = (r, ok) => $("aout").innerHTML = `<div class="msg ${r.error?"bad":"ok"}">${esc(r.error || ok)}</div>`;
+function touch(){ clearTimeout(idle); if (PW) idle = setTimeout(adminOut, 5*60*1000); }   // auto log out after 5 min idle
+["click","keydown","touchstart"].forEach(e => addEventListener(e, touch));
+function asub(n){ $("a1").hidden = n!==1; $("a2").hidden = n!==2; $("aout").innerHTML = ""; if (n===2) listE(); }
+async function adminIn(){
+  PW = $("apw").value; const r = await A("admin_list", {p_from:iso(new Date()), p_to:iso(new Date()), q:""}).catch(e => ({error:e.message}));
+  if (r.error) { PW = ""; $("aerr").innerHTML = `<div class="msg bad">${esc(r.error)}</div>`; return; }
+  $("aerr").innerHTML = ""; $("alogin").hidden = true; $("apanel").hidden = false; $("lo").hidden = false; touch(); listL();
+}
+function adminOut(){ PW = ""; clearTimeout(idle); $("apw").value = ""; $("apanel").hidden = true; $("alogin").hidden = false; $("lo").hidden = true; $("ltab").innerHTML = $("etab").innerHTML = $("aout").innerHTML = ""; EMPS = []; }
+async function listL(){
+  const r = await A("admin_list", {p_from:$("lf").value, p_to:$("lt").value, q:$("lq").value}); if (r.error) return say(r);
+  $("ltab").innerHTML = "<tr><th>Tarikh</th><th>No</th><th>Nama</th><th>Kawasan</th><th>Krew</th><th>Catatan</th><th></th></tr>" +
+    (r.rows.map(x => `<tr><td>${fmt(x.d)}</td><td>${x.emp}</td><td>${esc(x.name)}</td><td>${esc(x.area)}</td><td>${x.crew}</td><td>${esc(x.remark)}</td><td style="white-space:nowrap"><button class="sm" onclick="mv(${x.id})">Tukar tarikh</button><button class="sm" onclick="cancelL(${x.id})">Batal</button></td></tr>`).join("") || "<tr><td colspan=7>Tiada rekod</td></tr>");
+}
+async function mv(id){ const d = prompt("Tarikh baru (YYYY-MM-DD)"); if (!d) return; const r = await A("admin_move", {p_id:id, p_date:d}); say(r, "Tarikh ditukar"); listL(); }
+async function cancelL(id){ if (!confirm("Batalkan tempahan ini?")) return; const r = await A("admin_cancel", {p_id:id}); say(r, "Tempahan dibatalkan"); listL(); }
+async function adminBook(){ const r = await A("admin_book", {p_emp:+$("ae").value, p_date:$("ad").value, p_remark:$("ar").value}); say(r, "Tempahan ditambah"); if (!r.error) $("ar").value = ""; listL(); }
+async function listE(){
+  const r = await A("admin_employees", {q:$("eq").value}); if (r.error) return say(r); EMPS = r.rows;
+  $("etab").innerHTML = "<tr><th>No</th><th>Nama</th><th>Krew</th><th>Kawasan</th><th>Aktif</th><th></th></tr>" +
+    EMPS.map((x,i) => `<tr><td>${x.emp}</td><td>${esc(x.name)}</td><td>${x.crew}</td><td>${esc(x.area)}</td><td>${x.active?"Ya":"Tidak"}</td><td><button class="sm" onclick="editE(${i})">Ubah</button></td></tr>`).join("");
+}
+function editE(i){ const x = EMPS[i]; $("fe").value = x.emp; $("fn").value = x.name; $("fc").value = x.crew; $("fa").value = x.area; $("fx").value = String(x.active); scrollTo(0, document.body.scrollHeight); }
+async function saveE(){
+  const r = await A("admin_save_employee", {p_emp:+$("fe").value, p_name:$("fn").value.trim(), p_crew:$("fc").value, p_area:$("fa").value, p_active:$("fx").value==="true"});
+  say(r, "Pekerja disimpan"); if (!r.error) listE();
+}
+
+const t = new Date(); $("from").value = iso(t); $("to").value = iso(new Date(t.getTime() + 13*864e5));
+$("lf").value = iso(t); $("lt").value = iso(new Date(t.getTime() + 60*864e5));
+loadGrid(); setInterval(() => { if (!$("p1").hidden) loadGrid(); }, 60000);
+</script>
+</body>
+</html>
