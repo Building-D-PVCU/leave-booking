@@ -1,0 +1,14 @@
+# Pings Supabase every 3 days so the free project does not pause.
+# Add repo secrets: SUPABASE_URL, SUPABASE_ANON_KEY
+name: keepalive
+on:
+  schedule: [{cron: "0 3 */3 * *"}]
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          curl -sf -X POST "${{ secrets.SUPABASE_URL }}/rest/v1/rpc/dashboard" \
+            -H "apikey: ${{ secrets.SUPABASE_ANON_KEY }}" -H "Content-Type: application/json" \
+            -d '{"p_from":"2026-12-07","p_to":"2026-12-07"}'
