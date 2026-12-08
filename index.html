@@ -3,63 +3,86 @@
 <head>
 <meta charset="utf-8">
 <meta name="color-scheme" content="light">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b2d6b">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Building D Booking Leave</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--page:#e8eeea;--bg:#f8faf9;--ink:#24312b;--mut:#5b6862;--soft:#edf2ef;--line:#cdd8d2;--brand:#0f6b4f;--acc:#0f6b4f;--head:#0f6b4f;--mint:#7bbfa8;--ok:#2f7d4f;--part:#b7791f;--full:#b3372c;--off:#a8b2ad;--sh:0 2px 8px rgba(30,50,40,.08)}
-*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);font:15px/1.45 "Airbnb Cereal VF",Circular,Figtree,system-ui,sans-serif}
-header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px 24px;border-bottom:3px solid var(--mint);position:sticky;top:0;background:var(--bg);z-index:10}
+:root{color-scheme:light;--page:#eaeff7;--bg:#fbfcfe;--ink:#0b1f3f;--mut:#5a6b85;--soft:#eef2f9;--line:#d5dce8;--brand:#0b2d6b;--acc:#0b2d6b;--head:#0b2d6b;--mint:#8fa8d6;--ok:#1f7a4d;--part:#b45309;--full:#b3261e;--off:#9aa7bb;--sh:0 2px 8px rgba(11,31,63,.08);--nav:60px}
+[hidden]{display:none!important}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);font:15px/1.45 "Airbnb Cereal VF",Circular,Figtree,system-ui,sans-serif}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px 24px;padding-top:calc(14px + env(safe-area-inset-top,0px));border-bottom:3px solid var(--mint);position:sticky;top:0;background:var(--bg);z-index:10}
 .brand{display:flex;align-items:center;gap:12px}.mark{width:46px;height:46px;border-radius:14px;background:var(--brand);display:grid;place-items:center;box-shadow:0 0 0 4px var(--mint)}
-h1{margin:0;font-size:24px;line-height:1.1;font-weight:800;color:var(--ink);letter-spacing:-.4px}h1 span{font-weight:500;color:var(--brand)}.tag{margin:3px 0 0;font-size:12px;color:var(--mut);letter-spacing:.2px}h2{margin:0 0 12px;font-size:18px;font-weight:600}h3{margin:18px 0 8px;font-size:15px}
+h1{margin:0;font-size:24px;line-height:1.1;font-weight:800;color:var(--ink);letter-spacing:-.4px}h1 span{font-weight:500;color:var(--brand)}.tagline{margin:3px 0 0;font-size:12px;color:var(--mut);letter-spacing:.2px}
+h2{margin:0 0 12px;font-size:18px;font-weight:600}h3{margin:18px 0 8px;font-size:15px}
 nav{display:flex;gap:4px;align-items:center}nav button{border:0;background:none;padding:10px 16px;border-radius:999px;font:inherit;font-weight:600;color:var(--mut);cursor:pointer}
 nav button:hover{background:var(--soft)}nav button.on{color:var(--ink);background:var(--soft);box-shadow:inset 0 0 0 1px var(--line)}
 nav button.lo{color:var(--brand);box-shadow:inset 0 0 0 1.5px var(--brand);margin-left:8px}
 main{max-width:1680px;margin:0 auto;padding:20px 24px 40px}.sub{color:var(--mut);margin:0 0 16px;font-size:13px}
 .card{border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--sh);background:var(--bg)}
 .bar{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-bottom:14px}label{display:grid;gap:4px;font-size:12px;font-weight:600;color:var(--mut)}
-input,select{font:inherit;color:var(--ink);padding:11px 12px;border:1px solid #b0b0b0;border-radius:8px;background:var(--bg);min-width:0}
+input,select{font:inherit;font-size:16px;color:var(--ink);padding:11px 12px;min-height:44px;border:1px solid #b0b9c9;border-radius:8px;background:var(--bg);min-width:0}
 input:focus,select:focus{outline:2px solid var(--ink);outline-offset:0;border-color:var(--ink)}
-.go{font:inherit;font-weight:600;padding:12px 20px;border:0;border-radius:8px;background:var(--acc);color:#fff;cursor:pointer}.go:hover{filter:brightness(.93)}.go:disabled{color:#fff;background:var(--off);cursor:default}
-.sm{font:inherit;font-size:13px;font-weight:600;padding:6px 12px;margin-right:6px;border:1px solid var(--ink);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer}.sm:hover{background:var(--soft)}
-.wrap{overflow:auto;max-height:80vh;border:1px solid var(--line);border-radius:16px}
+.go{font:inherit;font-weight:600;padding:12px 20px;min-height:44px;border:0;border-radius:8px;background:var(--acc);color:#fff;cursor:pointer}.go:hover{filter:brightness(1.2)}.go:disabled{background:var(--off);cursor:default}
+.sm{font:inherit;font-size:13px;font-weight:600;padding:8px 12px;margin-right:6px;border:1px solid var(--ink);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer}.sm:hover{background:var(--soft)}
+.wrap{overflow:auto;max-height:80vh;border:1px solid var(--line);border-radius:16px;-webkit-overflow-scrolling:touch}
 table{border-collapse:separate;border-spacing:0;width:100%}th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);font-size:13px;vertical-align:top}
-#grid th,#grid td{border-right:1px solid var(--line);min-width:150px;font-size:14px;padding:6px 8px}#grid th{position:sticky;top:0;background:var(--head);color:#fff;z-index:2;font-weight:600;font-size:14px}
-#grid th:first-child,#grid td:first-child{position:sticky;left:0;z-index:3;background:var(--bg);font-weight:600;min-width:130px;font-size:14px}#grid th:first-child{background:var(--head)}
+#grid th,#grid td{border-right:1px solid var(--line);min-width:150px;font-size:14px;padding:6px 8px}#grid th{position:sticky;top:0;background:var(--head);color:#fff;z-index:2;font-weight:600}
+#grid th:first-child,#grid td:first-child{position:sticky;left:0;z-index:3;background:var(--bg);font-weight:600;min-width:130px}#grid th:first-child{background:var(--head)}
+#grid tr.foot td{position:sticky;bottom:0;z-index:2;background:var(--soft);border-top:2px solid var(--brand);border-bottom:0}#grid tr.foot td:first-child{z-index:4}
 .c{margin:0 0 6px}.c b{display:flex;align-items:center;gap:6px;font-weight:600;font-size:14px}.c b:before{content:"";width:9px;height:9px;border-radius:50%;background:var(--ok)}
-.c.part b:before{background:var(--part)}.c.full b:before{background:var(--full)}.c i{display:block;font-style:normal;color:var(--mut);padding-left:14px;font-size:13px;line-height:1.3}.c.full i{color:var(--full)}.tag{font-size:10px;color:var(--mut);font-weight:400}
-.apply{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:24px;align-items:start;margin-top:20px}@media(max-width:860px){.apply{grid-template-columns:1fr}}
+.c.part b:before{background:var(--part)}.c.full b:before{background:var(--full)}.c i{display:block;font-style:normal;color:var(--mut);padding-left:15px;font-size:13px;line-height:1.3}.c.full i{color:var(--full)}.tag{font-size:10px;color:var(--mut);font-weight:400}
+.u{display:grid;gap:4px}.u b{font-size:14px}.u em{font-style:normal;font-size:13px;font-weight:600;color:var(--ok)}.u small{color:var(--mut);font-size:12px}
+.pb{display:block;height:7px;background:var(--line);border-radius:4px;overflow:hidden}.pb i{display:block;height:100%;background:var(--ok)}.u.part .pb i{background:var(--part)}.u.full .pb i{background:var(--full)}.u.part em{color:var(--part)}.u.full em{color:var(--full)}
+#mgrid{display:none}.dchips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}.dchips::-webkit-scrollbar{display:none}
+.dchip{flex:none;min-width:54px;padding:8px 6px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font:inherit;font-weight:700;display:grid;place-items:center;line-height:1.25;cursor:pointer;color:var(--ink)}
+.dchip small{font-weight:500;color:var(--mut)}.dchip.on{background:var(--brand);color:#fff;border-color:var(--brand)}.dchip.on small{color:#c9d6ee}
+.dsum{margin:4px 0 8px;display:grid;gap:8px;padding:14px}.acard{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0;background:var(--bg)}.acard h4{margin:0 0 8px;font-size:15px}
+.apply{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:24px;align-items:start;margin-top:20px}
 .who{display:flex;gap:14px;align-items:center;margin-top:16px}.av{width:48px;height:48px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:700;font-size:20px}
-.calh{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;font-size:16px}.ic{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:18px;cursor:pointer}.ic:disabled{opacity:.3;cursor:default}
-.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;max-width:420px}.w{text-align:center;font-size:12px;color:var(--mut);padding:4px 0}
-.day{aspect-ratio:1;border:0;border-radius:50%;background:none;font:inherit;font-weight:600;color:var(--ink)}
+.calh{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;font-size:16px}.ic{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:20px;cursor:pointer}.ic:disabled{opacity:.3;cursor:default}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;max-width:480px}.w{text-align:center;font-size:12px;color:var(--mut);padding:4px 0}
+.day{aspect-ratio:1;border:0;border-radius:50%;background:none;font:inherit;font-weight:600;color:var(--ink);min-height:38px}
 .day.avail{cursor:pointer;box-shadow:inset 0 0 0 1px var(--line)}.day.avail:hover{box-shadow:inset 0 0 0 2px var(--ink)}
 .day.sel{background:var(--acc);color:#fff;cursor:pointer}.day.full{color:var(--off);text-decoration:line-through;background:var(--soft)}
-.day.mine{background:#dde7ee;color:#35566b;box-shadow:inset 0 0 0 1.5px #35566b}.day.off{color:var(--off);font-weight:400;opacity:.5}
+.day.mine{background:#e3f1ea;color:var(--ok);box-shadow:inset 0 0 0 1.5px var(--ok)}.day.off{color:var(--off);font-weight:400;opacity:.5}
 .leg{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--mut);margin:12px 0}.leg span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;background:var(--line)}
-.leg .a:before{background:var(--bg);box-shadow:inset 0 0 0 1px var(--ink)}.leg .s:before{background:var(--acc)}.leg .m:before{background:#35566b}.leg .f:before{background:var(--off)}
+.leg .a:before{background:var(--bg);box-shadow:inset 0 0 0 1px var(--ink)}.leg .s:before{background:var(--acc)}.leg .m:before{background:var(--ok)}.leg .f:before{background:var(--off)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;min-height:34px;margin:8px 0 14px}.chip{background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:5px 6px 5px 12px;font-weight:600;font-size:13px}
-.chip button{border:0;background:none;color:var(--mut);cursor:pointer;font-size:16px}
+.chip button{border:0;background:none;color:var(--mut);cursor:pointer;font-size:18px;min-width:28px}
 .msg{padding:10px 14px;border-radius:12px;background:var(--soft);margin:6px 0}.msg.ok{border-left:4px solid var(--ok)}.msg.bad{border-left:4px solid var(--full)}
 details{color:var(--mut);font-size:13px;margin:10px 0}.row{display:flex;gap:12px;flex-wrap:wrap}.row>*{flex:1;min-width:140px}small,.mut{color:var(--mut)}
-.ck{display:flex;gap:10px;align-items:center;color:var(--ink);font-size:14px;margin:12px 0}.ck input{width:18px;height:18px;accent-color:var(--acc)}
+.ck{display:flex;gap:10px;align-items:center;color:var(--ink);font-size:14px;margin:12px 0}.ck input{width:20px;height:20px;min-height:0;accent-color:var(--acc)}
+#gw{max-height:calc(100vh - 250px);min-height:340px}
+@media(max-width:1023px){main{padding:16px}header{padding:12px 16px}h1{font-size:22px}}
+@media(max-width:760px){.apply{grid-template-columns:1fr}}
+@media(max-width:700px){#gw{display:none}#mgrid{display:block}.wrap{max-height:none}}
+@media(max-width:640px){
+ body{padding-bottom:calc(var(--nav) + env(safe-area-inset-bottom,0px))}
+ header{padding:8px 14px;padding-top:calc(8px + env(safe-area-inset-top,0px))}.tagline{display:none}h1{font-size:18px}.mark{width:38px;height:38px;border-radius:12px}
+ nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);gap:0}
+ nav button{flex:1;height:var(--nav);border-radius:0;padding:0 4px;font-size:14px}nav button:hover{background:none}
+ nav button.on{background:none;color:var(--brand);box-shadow:inset 0 3px 0 var(--brand)}nav button.lo{margin:0;box-shadow:none;flex:0 0 auto;padding:0 12px;color:var(--full)}
+ main{padding:12px 12px 24px}.card{padding:14px}.bar>label{flex:1 1 140px}.cal{max-width:none}.who{margin-top:12px}
+}
 </style>
 </head>
 <body>
 <header><div class="brand"><div class="mark"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M9 15.5l2 2 4-4"/></svg></div>
-<div><h1>Building D <span>Booking Leave</span></h1><p class="tag">Apply leave, stay balanced</p></div></div>
-<nav><button id="t1" class="on" onclick="tab(1)">Dashboard</button><button id="t2" onclick="tab(2)">Mohon cuti</button><button id="t3" onclick="tab(3)">Admin</button><button id="lo" class="lo" onclick="adminOut()" hidden>Log keluar admin</button></nav></header>
+<div><h1>Building D <span>Booking Leave</span></h1><p class="tagline">Apply leave, stay balanced</p></div></div>
+<nav><button id="t1" class="on" onclick="tab(1)">Dashboard</button><button id="t2" onclick="tab(2)">Tempah cuti</button><button id="t3" onclick="tab(3)">Admin</button><button id="lo" class="lo" onclick="adminOut()" hidden>Log keluar admin</button></nav></header>
 <main>
 <section id="p1">
   <p class="sub" id="upd">Kuota cuti mengikut kawasan dan krew.</p>
   <div class="bar"><label>Dari<input type="date" id="from" onchange="loadGrid()"></label><label>Hingga<input type="date" id="to" onchange="loadGrid()"></label>
     <label>Kawasan<select id="area" onchange="loadGrid()"><option value="">Semua</option></select></label></div>
-  <div class="wrap"><table id="grid"></table></div>
-  <p class="sub">Hijau = ada kuota, kuning = separa, merah = penuh. Krew yang cuti rehat/off tidak dipaparkan. Pekerja shift N dikira dalam kuota krew yang bekerja pagi pada hari itu (ditanda N).</p>
+  <div class="wrap" id="gw"><table id="grid"></table></div><div id="mgrid"></div>
+  <p class="sub">Hijau = ada kuota, kuning = separa, merah = penuh. Krew yang cuti rehat/off tidak dipaparkan. Pekerja shift N dikira dalam kuota krew yang bekerja pagi pada hari itu (ditanda N). Penggunaan kuota = kuota digunakan &divide; jumlah kuota krew yang bekerja pada tarikh itu.</p>
 </section>
 <section id="p2" hidden>
-  <div class="card" style="max-width:520px"><h2>Mohon cuti</h2><div class="bar" style="margin:0"><label style="flex:1">No pekerja<input id="emp" type="number" inputmode="numeric" onkeydown="if(event.key==='Enter')login()"></label><button class="go" onclick="login()">Semak</button></div><div id="who"></div></div>
+  <div class="card" style="max-width:520px"><h2>Tempah cuti</h2><div class="bar" style="margin:0"><label style="flex:1">No pekerja<input id="emp" type="number" inputmode="numeric" onkeydown="if(event.key==='Enter')login()"></label><button class="go" onclick="login()">Semak</button></div><div id="who"></div></div>
   <div id="book" class="apply" hidden>
     <div class="card">
       <h2>Pilih tarikh cuti</h2>
@@ -117,30 +140,51 @@ const esc = s => String(s ?? "").replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;"
 const DOW = ["Ahd","Isn","Sel","Rab","Kha","Jum","Sab"], MON = ["Januari","Februari","Mac","April","Mei","Jun","Julai","Ogos","September","Oktober","November","Disember"];
 function tab(n){ if (n !== 3 && PW) adminOut(); if (n !== 2 && me) clearApply(); [1,2,3].forEach(i => { $("p"+i).hidden = i!==n; $("t"+i).className = i===n?"on":""; }); }
 
+let LAST = null, mday = "";
+const lvl = p => p>=85 ? "full" : p>=60 ? "part" : "";
+const util = x => { if (!x.t) return '<div class="u"><small>Tiada kuota</small></div>'; const p = Math.round(x.u*100/x.t);
+  return `<div class="u ${lvl(p)}"><b>Guna ${p}%</b><span class="pb"><i style="width:${p}%"></i></span><em>Baki ${100-p}%</em><small>${x.u}/${x.t} slot</small></div>`; };
+const cell = (label, l, total, code) => { const used = l.length, cls = used>=total ? "full" : used>0 ? "part" : "";
+  return `<div class="c ${cls}"><b>${label} ${used}/${total} <span class="tag">${code}</span></b><i>${used ? l.map(b => b.emp + (b.n?" (N)":"")).join(", ") : "Available"}</i></div>`; };
+const deCell = (l, q) => { const full = l.length >= q;
+  return `<div class="c ${full?"full":l.length?"part":""}"><b>DE ${l.length}/${q}</b><i>${full ? "Shared quota full: " : ""}${l.length ? l.map(b => b.emp+" ("+b.crew+")").join(", ") : "Available"}</i></div>`; };
 async function loadGrid(){
   const g = $("grid"); g.innerHTML = "<tr><td>Memuatkan...</td></tr>"; let D;
   try { D = await rpc("dashboard", {p_from:$("from").value, p_to:$("to").value}); }
-  catch(e){ g.innerHTML = `<tr><td>Tidak dapat memuatkan data. ${esc(e.message)}</td></tr>`; return; }
+  catch(e){ g.innerHTML = `<tr><td>Tidak dapat memuatkan data. ${esc(e.message)}</td></tr>`; $("mgrid").innerHTML = ""; return; }
   if (!$("area").options[1]) { AREAS = D.areas; D.areas.forEach(a => { $("area").add(new Option(a,a)); $("fa").add(new Option(a,a)); }); }
   const days = D.shifts.map(s => s.day), selA = $("area").value, areas = D.areas.filter(a => !selA || a === selA);
   const cap = {}; D.quota.forEach(q => cap[q.area+q.crew] = q.slots);
   const bk = {}; D.bookings.forEach(b => { const k = [b.d,b.area,b.qc].join("|"); (bk[k] = bk[k] || []).push(b); });
   const deAll = {}; D.bookings.filter(b => b.area==="DATA ENTRY/CLERK").forEach(b => (deAll[b.d] = deAll[b.d] || []).push(b));
   const sh = {}; D.shifts.forEach(s => sh[s.day] = s);
-  const cell = (label, l, total, code) => { const used = l.length, cls = used>=total ? "full" : used>0 ? "part" : "";
-    return `<div class="c ${cls}"><b>${label} ${used}/${total} <span class="tag">${code}</span></b><i>${used ? l.map(b => b.emp + (b.n?" (N)":"")).join(", ") : "Available"}</i></div>`; };
+  const U = {}; days.forEach(d => U[d] = {t:0, u:0});   // utilisation per date: capped so over-booking never exceeds 100%
   let h = "<tr><th>Area</th>" + days.map(d => `<th>${DOW[new Date(d+"T00:00").getDay()]} ${fmt(d)}</th>`).join("") + "</tr>";
   for (const a of areas) {
     h += `<tr><td>${esc(a)}</td>`;
     for (const d of days) {
-      if (a === "DATA ENTRY/CLERK") { const l = deAll[d] || [], full = l.length >= D.de_quota;
-        h += `<td><div class="c ${full?"full":l.length?"part":""}"><b>DE ${l.length}/${D.de_quota}</b><i>${full ? "Shared quota full: " : ""}${l.length ? l.map(b => b.emp+" ("+b.crew+")").join(", ") : "Available"}</i></div></td>`;
-      } else h += "<td>" + ["A","B","C"].map(c => { const code = sh[d][c.toLowerCase()];
-          return (code==="O"||code==="R") ? "" : cell(c, bk[[d,a,c].join("|")] || [], cap[a+c]||0, code); }).join("") + "</td>";
+      if (a === "DATA ENTRY/CLERK") { const l = deAll[d] || []; U[d].t += D.de_quota; U[d].u += Math.min(l.length, D.de_quota); h += `<td>${deCell(l, D.de_quota)}</td>`; }
+      else h += "<td>" + ["A","B","C"].map(c => { const code = sh[d][c.toLowerCase()]; if (code==="O"||code==="R") return "";
+          const l = bk[[d,a,c].join("|")] || [], q = cap[a+c]||0; U[d].t += q; U[d].u += Math.min(l.length, q); return cell(c, l, q, code); }).join("") + "</td>";
     }
     h += "</tr>";
   }
+  h += '<tr class="foot"><td>Penggunaan kuota</td>' + days.map(d => `<td>${util(U[d])}</td>`).join("") + "</tr>";
   g.innerHTML = h; $("upd").textContent = "Dikemas kini: " + new Date().toLocaleString("en-GB");
+  LAST = {D, days, areas, cap, bk, deAll, sh, U}; if (!days.includes(mday)) mday = days[0]; renderM();
+}
+function setDay(d){ mday = d; renderM(); }
+function renderM(){   // phone view: one day at a time
+  const L = LAST, m = $("mgrid"), d = mday; if (!L || !d) { m.innerHTML = '<div class="msg">Tiada data.</div>'; return; }
+  const dn = x => DOW[new Date(x+"T00:00").getDay()];
+  let h = '<div class="dchips">' + L.days.map(x => `<button class="dchip ${x===d?"on":""}" onclick="setDay('${x}')"><small>${dn(x)}</small>${+x.slice(8)}</button>`).join("") + "</div>";
+  h += `<div class="card dsum"><b>${dn(d)} ${fmt(d)}</b>${util(L.U[d])}</div>`;
+  for (const a of L.areas) {
+    const body = a === "DATA ENTRY/CLERK" ? deCell(L.deAll[d] || [], L.D.de_quota)
+      : ["A","B","C"].map(c => { const code = L.sh[d][c.toLowerCase()]; return (code==="O"||code==="R") ? "" : cell(c, L.bk[[d,a,c].join("|")] || [], L.cap[a+c]||0, code); }).join("");
+    h += `<div class="acard"><h4>${esc(a)}</h4>${body}</div>`;
+  }
+  m.innerHTML = h;
 }
 
 // ---------- Apply ----------
